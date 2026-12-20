@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513">
+  <title>Durak — The Card Room</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23292a20%27/%3E%3Ctext x=%2716%27 y=%2725%27 text-anchor=%27middle%27 font-size=%2726%27 fill=%27%23d3b679%27%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♠</span><div><div class="brand-name">The Card Room</div><div class="eyebrow brand-sub">TRADITIONAL CARD GAMES</div></div></div>
+      <div class="top-actions"><button id="open-rules" type="button" class="quiet"><span aria-hidden="true">ⓘ</span> Rules</button><button id="new-game" type="button" class="quiet"><span aria-hidden="true">↻</span> New game</button></div>
+    </div>
+  </header>
+  <main class="room">
+    <div class="intro"><div><p class="eyebrow kicker"><span></span> THE RUSSIAN CLASSIC</p><h1>Durak <span lang="ru">Дурак</span></h1></div><p class="variant"><span class="variant-dot"></span> Two players <b>·</b> Throw-in rules</p></div>
+    <section class="game" aria-label="Durak game">
+      <header class="opponent-bar">
+        <div class="seat"><span class="avatar" aria-hidden="true">♜</span><div><h2>Computer</h2><p id="opponent-count"></p></div></div>
+        <span id="opponent-role" class="role"></span>
+      </header>
+      <section id="table" class="table" aria-label="Table">
+        <div id="canvas" class="canvas" aria-hidden="true"></div>
+        <div class="table-hud"><div class="table-info"><span class="eyebrow">TRUMP</span><strong id="trump"></strong></div><div class="table-info table-info-end"><span class="eyebrow">STOCK</span><strong id="stock"></strong></div></div>
+        <div id="table-cards" class="table-cards" aria-label="Table cards"></div>
+      </section>
+      <div class="status-row"><div id="status" class="status" role="status" aria-atomic="true"><strong id="status-title"></strong><span id="status-detail"></span></div><div class="bout-actions"><button id="take" type="button" class="primary" hidden>Take cards</button><button id="done" type="button" class="primary" hidden>Done throwing</button><button id="replay" type="button" class="primary" hidden>Play again <span aria-hidden="true">↗</span></button></div></div>
+      <section class="hand-section" aria-labelledby="hand-title">
+        <div class="hand-heading"><div class="seat"><span class="avatar user-avatar" aria-hidden="true">♙</span><div><h2 id="hand-title">Your hand</h2><p id="hand-count"></p></div></div><span id="player-role" class="role"></span></div>
+        <div id="hand" class="hand" tabindex="-1" aria-label="Your cards"></div>
+      </section>
+    </section>
+    <footer><span><span class="footer-suits" aria-hidden="true">♠ ♥ ♣ ♦</span> PODKIDNOY DURAK</span><span>36 CARDS <b>·</b> ONE COMPUTER OPPONENT</span></footer>
+  </main>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <div class="dialog-head"><div><p class="eyebrow kicker">THE RUSSIAN CLASSIC</p><h2 id="rules-title">How to play</h2></div><form method="dialog"><button type="submit" class="quiet" autofocus>Close</button></form></div>
+    <p>Get rid of your cards. Once the stock is empty, the last player holding cards is the <em>Durak</em> (the loser). If both hands empty together at the end of a bout, it’s a draw.</p>
+    <ol>
+      <li><strong>Deal.</strong> Each player starts with six cards. The exposed card sets the trump suit and is drawn last. The lowest dealt trump gives its holder the first attack.</li>
+      <li><strong>Attack and cover.</strong> Lead with any card. Cover a non-trump with a higher card of the same suit or any trump; cover a trump only with a higher trump.</li>
+      <li><strong>Throw in.</strong> Extra attacks must match a rank already played on either side. An attack is limited to six cards or the defender’s hand size at the start of the bout, whichever is smaller.</li>
+      <li><strong>Take or beat the attack.</strong> If you take, the attacker may throw in more legal cards first; you then collect the whole table. If you cover everything and the attack ends, discard the table and you attack next. After a pickup, the same player attacks again.</li>
+      <li><strong>Refill.</strong> The attacker draws to six before the defender. Stop when the stock runs out.</li>
+    </ol>
+    <p><strong>This table:</strong> Cards are played one at a time; no trump-six exchange. Each game is a fresh deal. If neither hand holds a trump, the computer opens.</p>
+    <a href="https://www.pagat.com/beating/podkidnoy_durak.html" target="_blank" rel="noopener noreferrer">Source: Pagat — Podkidnoy Durak ↗</a>
+  </dialog>
+  <noscript><p class="no-script">Enable JavaScript to play Durak.</p></noscript>
+</body>
+</html>
